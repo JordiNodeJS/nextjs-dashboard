@@ -1,62 +1,47 @@
-# Copilot / AI Quick Instructions — nextjs-dashboard
+# Copilot Instructions — nextjs-dashboard
 
-Purpose: Give AI coding agents immediate, actionable rules and repo-specific patterns. Read `.github/AI_RULES.md` first — it is the full policy.
+This file gives concise, actionable guidance for AI code agents working on this repository.
 
-- **Key files:** `app/` (pages/components), `app/lib/` (data, actions, utils, definitions), `app/ui/` (reusable UI + skeletons), `proxy.ts` (auth proxy), `next.config.ts`, `tailwind.config.ts`, `CODING_RULES.md`.
-
-- **Commands:** Use `pnpm`.
-
-  - Dev: `pnpm dev`
-  - Build: `pnpm build`
+- Purpose: A Next.js 16 App Router demo/dashboard using server actions, direct Postgres SQL, and NextAuth credentials.
+- Primary commands: use `pnpm` (lockfile present) or `npm` as fallback.
+  - Development: `pnpm dev` (or `npm run dev`)
+  - Build: `pnpm build` then `pnpm start`
   - Lint: `pnpm lint`
 
-- **Next.js 16 / React 19 patterns (CRITICAL):**
+Key structure and patterns
 
-  - `params` and `searchParams` are Promises — always `await` them:
-    ```ts
-    const { query = "" } = (await searchParams) || {};
-    const { id } = await params;
-    ```
-  - Use `Suspense` for components that call `useSearchParams()` or rely on client-side transitions (see `app/(overview)/loading.tsx` and `app/ui/skeletons.tsx`).
-  - Export `viewport` separately from `metadata` in pages/layouts.
+- App Router: All routes live under `app/` (server components by default). See `app/layout.tsx` for global layout and metadata.
+- Server actions: Look for `"use server"` functions in `app/lib/actions.ts`. These functions operate like internal endpoints (they may call `revalidatePath` and `redirect`).
+- Authentication: `auth.ts` wires NextAuth with a Credentials provider and uses Postgres to fetch users. See `auth.config.ts` for options.
+- Database: The project uses the `postgres` package and raw tagged-template SQL (see `app/lib/actions.ts` and `auth.ts`). `POSTGRES_URL` is required and the client is created with `ssl: "require"`.
+- Validation: Zod is used for request/form validation (examples in `app/lib/actions.ts`). Follow existing Zod schemas for shape and error handling.
+- UI & styling: Tailwind is used (`app/ui/`); `app/ui/global.css` and `tailwind.config.ts` contain styling globals.
 
-- **Server Actions & Forms:**
+Conventions and expectations for edits
 
-  - Server actions live in `app/lib/actions.ts` and use `"use server"`.
-  - Form `action` must not be an inline arrow function. Use `.bind()` or hidden inputs. Example:
-    ```tsx
-    const deleteWithId = deleteInvoice.bind(null, id);
-    <form action={deleteWithId}>...</form>
-    // or
-    <form action={deleteInvoice}><input type="hidden" name="id" value={id} /></form>
-    ```
+- Prefer server actions for server-side logic that interacts with DB or performs redirects. Use `revalidatePath()` after mutating DB to update ISR paths.
+- Keep validation and error messages consistent with existing Zod patterns (see `CreateInvoice` in `app/lib/actions.ts`).
+- When adding pages/components, follow the `app/` folder conventions (file/route co-location). Client components must include `"use client"` at the top.
+- Avoid changing database access patterns to ORMs — this repo uses raw SQL via `postgres` intentionally.
 
-- **Styling & UI conventions:**
+Integration points to be mindful of
 
-  - Tailwind CSS is used; class order: positioning → layout → box → typography → effects.
-  - Reusable UI components are under `app/ui/` (e.g., `sidenav.tsx`, `skeletons.tsx`, `search.tsx`).
+- Environment variables: `POSTGRES_URL` is required. NextAuth-related env vars may be used but check `auth.config.ts`.
+- External deps: `next` (v16), `next-auth`, `postgres`, `bcryptjs`, `zod`, Tailwind. Preserve existing versions where possible.
 
-- **Data, types and helpers:**
+Files to inspect for context/examples
 
-  - Types/interfaces: `app/lib/definitions.ts`.
-  - Data fetching helpers: `app/lib/data.ts`.
-  - Utilities (formatCurrency, etc.): `app/lib/utils.ts`.
+- `app/lib/actions.ts` — server actions, Zod, revalidation, redirects
+- `auth.ts` and `auth.config.ts` — credentials flow and DB-backed auth
+- `app/layout.tsx` and `app/ui/*` — layout, theme toggle, global styles
+- `package.json` — scripts and dependency list
 
-- **Prohibitions & hard rules:**
+Editing guidelines for AI agents
 
-  - Do not add `console.log()` in production code — use `console.error("Database Error:", err)` for errors.
-  - Do not use `any`. Prefer precise `interface` or `unknown` then narrow.
-  - Do not add `middleware.ts`; use `proxy.ts` (Next.js 16 pattern in this repo).
+- Be conservative: make minimal, focused changes. Preserve code style and TypeScript types.
+- When changing server-side behavior, ensure `POSTGRES_URL` usage remains secure and errors are handled (return user-friendly messages when DB fails).
+- Add tests only when the change is non-trivial and clearly benefits from automated verification (this repo has no test harness by default).
 
-- **Imports order & style:** follow `AI_RULES.md`: React/Next → external libs → local components (`@/`) → utils/types.
+If you update this file, ask the human for any missing environment details (e.g., NextAuth secrets, additional env vars) before changing auth or DB code.
 
-- **Where to look for examples:**
-  - Invoices: `app/dashboard/invoices/*` and `app/ui/invoices/*` show patterns for server actions, forms, and routing.
-  - Authentication: `proxy.ts` and `auth.config.ts` show auth integration.
-  - Routes and seeding: `app/seed/route.ts`, `app/query/route.ts` illustrate API route patterns.
-
-If behavior is unclear, open the files above and mirror the existing patterns. Ask if you want the same content translated or expanded.
-
----
-
-Estas instrucciones son un resumen conciso; para reglas completas y ejemplos extensos, lee `./.github/AI_RULES.md`.
+— End of instructions —
