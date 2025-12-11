@@ -13,11 +13,6 @@ export const metadata: Metadata = {
     template: "%s | Next.js App Router",
   },
   description: "A simple Next.js app router example",
-  icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon.ico",
-    apple: "/apple-touch-icon.png",
-  },
   manifest: "/site.webmanifest",
   appleWebApp: {
     title: "Next.js App Router",

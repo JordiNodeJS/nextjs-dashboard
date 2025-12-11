@@ -13,7 +13,6 @@ export const metadata: Metadata = {
     description: "This page displays customer information.",
     images: ["/customers-opengraph-image.jpg"],
   },
-  icons: { icon: "/customers-favicon.ico" },
 };
 
 import { fetchCustomers } from "@/app/lib/data";

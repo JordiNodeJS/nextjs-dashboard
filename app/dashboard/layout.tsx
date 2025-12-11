@@ -8,7 +8,6 @@ export const metadata: Metadata = {
     default: "Dashboard",
   },
   description: "Panel principal de la aplicación.",
-  icons: { icon: "/favicon.ico" },
 };
 
 export const experimental_ppr = true;

@@ -12,11 +12,6 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: "Create Invoice",
   description: "Create a new invoice",
-  icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon.ico",
-    apple: "/apple-touch-icon.png",
-  },
   manifest: "/site.webmanifest",
   appleWebApp: {
     title: "Create Invoice",

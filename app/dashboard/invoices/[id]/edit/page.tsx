@@ -6,7 +6,10 @@ import { notFound } from "next/navigation";
 import { Metadata, Viewport } from "next";
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#111827" },
+  ],
   width: "device-width",
   initialScale: 1,
 };
@@ -14,11 +17,6 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: "Edit Invoice",
   description: "Edit an existing invoice",
-  icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon.ico",
-    apple: "/apple-touch-icon.png",
-  },
   manifest: "/site.webmanifest",
   appleWebApp: {
     title: "Edit Invoice",
@@ -47,7 +45,7 @@ export default async function Page({
   }
 
   return (
-    <main>
+    <main className="bg-white dark:bg-gray-900 min-h-screen">
       <Breadcrumbs
         breadcrumbs={[
           { label: "Invoices", href: "/dashboard/invoices" },
