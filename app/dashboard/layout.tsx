@@ -8,11 +8,6 @@ export const metadata: Metadata = {
     default: "Dashboard",
   },
   description: "Panel principal de la aplicación.",
-  openGraph: {
-    title: "Dashboard",
-    description: "Panel principal de la aplicación.",
-    images: ["/opengraph-image.jpg"],
-  },
   icons: { icon: "/favicon.ico" },
 };
 
@@ -24,7 +19,12 @@ export default function Layout({ children }: { children: ReactNode }) {
       <div className="w-full flex-none md:w-64">
         <SideNav />
       </div>
-      <div className="flex-grow p-6 md:overflow-y-auto md:p-12">{children}</div>
+      <main
+        data-id="dashboard-main"
+        className="flex-grow p-6 md:overflow-y-auto md:p-12"
+      >
+        {children}
+      </main>
     </div>
   );
 }
