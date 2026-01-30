@@ -5,8 +5,8 @@ const sql = postgres(process.env.POSTGRES_URL!, { ssl: "require" });
 async function getInnerJoin() {
   const data = await sql`
     SELECT c.id, c.name, i.amount
-    FROM customers c
-    INNER JOIN invoices i ON c.id = i.customer_id;
+    FROM dashboard.customers c
+    INNER JOIN dashboard.invoices i ON c.id = i.customer_id;
   `;
   return data;
 }
@@ -14,8 +14,8 @@ async function getInnerJoin() {
 async function getLeftJoin() {
   const data = await sql`
     SELECT c.id, c.name, i.amount
-    FROM customers c
-    LEFT JOIN invoices i ON c.id = i.customer_id;
+    FROM dashboard.customers c
+    LEFT JOIN dashboard.invoices i ON c.id = i.customer_id;
   `;
   return data;
 }
@@ -23,8 +23,8 @@ async function getLeftJoin() {
 async function getRightJoin() {
   const data = await sql`
     SELECT i.id, i.amount, c.name
-    FROM customers c
-    RIGHT JOIN invoices i ON c.id = i.customer_id;
+    FROM dashboard.customers c
+    RIGHT JOIN dashboard.invoices i ON c.id = i.customer_id;
   `;
   return data;
 }
@@ -32,8 +32,8 @@ async function getRightJoin() {
 async function getFullJoin() {
   const data = await sql`
     SELECT c.name, i.amount
-    FROM customers c
-    FULL JOIN invoices i ON c.id = i.customer_id;
+    FROM dashboard.customers c
+    FULL JOIN dashboard.invoices i ON c.id = i.customer_id;
   `;
   return data;
 }

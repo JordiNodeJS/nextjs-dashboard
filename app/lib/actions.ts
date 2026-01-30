@@ -40,7 +40,7 @@ const CreateInvoice = FormSchema.omit({ id: true, date: true });
 
 export async function createInvoice(
   prevState: State,
-  formData: FormData
+  formData: FormData,
 ): Promise<State> {
   // Validate form data
   const validatedFields = CreateInvoice.safeParse({
@@ -63,7 +63,7 @@ export async function createInvoice(
 
   try {
     await sql`
-      INSERT INTO invoices (customer_id, amount, status, date)
+      INSERT INTO dashboard.invoices (customer_id, amount, status, date)
       VALUES (${customerId}, ${amountInCents}, ${status}, ${date})
     `;
   } catch (error) {
@@ -93,7 +93,7 @@ export async function updateInvoice(id: string, formData: FormData) {
 
   try {
     await sql`
-        UPDATE invoices
+        UPDATE dashboard.invoices
         SET customer_id = ${customerId}, amount = ${amountInCents}, status = ${status}
         WHERE id = ${id}
       `;
@@ -111,7 +111,7 @@ export async function deleteInvoice(id: string): Promise<void> {
   // Delete invoices associated with the invoice
   try {
     await sql`
-      DELETE FROM invoices
+      DELETE FROM dashboard.invoices
       WHERE id = ${id}
     `;
   } catch (error) {
@@ -141,7 +141,7 @@ export async function deleteInvoice(id: string): Promise<void> {
  */
 export async function authenticate(
   prevState: string | undefined,
-  formData: FormData
+  formData: FormData,
 ) {
   const email = formData.get("email");
   console.log("authenticate(): called for email=", email);
