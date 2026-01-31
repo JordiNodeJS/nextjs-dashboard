@@ -1,6 +1,8 @@
 import { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 
+export const dynamic = "force-dynamic";
+
 export const viewport: Viewport = {
   themeColor: "#ffffff",
 };
